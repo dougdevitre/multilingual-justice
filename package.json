@@ -1,0 +1,15 @@
+{
+  "name": "@justice-os/multilingual-justice",
+  "version": "0.1.0",
+  "description": "Break the language barrier — real-time legal translation with glossary support",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "test": "vitest",
+    "lint": "eslint src/"
+  },
+  "keywords": ["translation", "multilingual", "accessibility", "legal-glossary", "justice"],
+  "author": "Justice OS Contributors",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/dougdevitre/multilingual-justice" }
+}
