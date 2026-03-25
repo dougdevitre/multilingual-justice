@@ -1,3 +1,8 @@
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)
+![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)
+![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
+
 # Multilingual Justice Engine
 
 **Break the language barrier**
@@ -66,9 +71,33 @@ graph LR
 npm install @justice-os/multilingual-justice
 ```
 
-```tsx
-import { TranslationWidget, GlossarySidebar, LanguagePicker } from '@justice-os/multilingual-justice';
+```ts
+import { TranslationEngine } from '@justice-os/multilingual-justice';
+import { GlossaryRegistry } from '@justice-os/multilingual-justice/glossary';
+
+// Set up a glossary with jurisdiction-specific legal terms
+const registry = new GlossaryRegistry();
+registry.addEntry({
+  termEn: 'motion to dismiss',
+  termTarget: 'mocion de desestimacion',
+  category: 'civil-procedure',
+  jurisdiction: 'CA',
+});
+
+// Translate legal text with glossary awareness
+const engine = new TranslationEngine({ glossaryRegistry: registry });
+const result = await engine.translate({
+  text: 'The plaintiff filed a motion to dismiss.',
+  sourceLang: 'en',
+  targetLang: 'es',
+  jurisdiction: 'CA',
+});
+
+console.log(result.translatedText);
+console.log(result.glossaryTermsUsed); // ["motion to dismiss"]
 ```
+
+See [`examples/translate-legal-text.ts`](./examples/translate-legal-text.ts) for a full working example.
 
 ## Development
 
@@ -81,6 +110,40 @@ npm run test      # Run tests
 npm run build     # Build for production
 ```
 
+## Roadmap
+
+| Feature | Status |
+|---------|--------|
+| TranslationEngine with glossary integration | Done |
+| GlossaryRegistry with jurisdiction support | Done |
+| Voice input (speech-to-text) pipeline | In Progress |
+| Back-translation quality checker | In Progress |
+| Community glossary contribution portal | Planned |
+| Document (PDF/form) translation adapter | Planned |
+
 ## License
 
 MIT -- see [LICENSE](./LICENSE) for details.
+
+---
+
+## Justice OS Ecosystem
+
+This repository is part of the **Justice OS** open-source ecosystem — 12 interconnected projects building the infrastructure for accessible justice technology.
+
+| Repository | Description |
+|-----------|-------------|
+| [justice-os](https://github.com/dougdevitre/justice-os) | Core modular platform — the foundation |
+| [mobile-court-access](https://github.com/dougdevitre/mobile-court-access) | Mobile-first court access kit |
+| [vetted-legal-ai](https://github.com/dougdevitre/vetted-legal-ai) | RAG engine with citation validation |
+| [court-doc-engine](https://github.com/dougdevitre/court-doc-engine) | TurboTax for legal filings |
+| [cognitive-load-ui](https://github.com/dougdevitre/cognitive-load-ui) | Design system for stressed users |
+| [multilingual-justice](https://github.com/dougdevitre/multilingual-justice) | Real-time legal translation |
+| [justice-api-gateway](https://github.com/dougdevitre/justice-api-gateway) | Interoperability layer for courts |
+| [justice-analytics](https://github.com/dougdevitre/justice-analytics) | Bias detection and disparity dashboards |
+| [evidence-timeline](https://github.com/dougdevitre/evidence-timeline) | Evidence timeline builder |
+| [digital-literacy-sim](https://github.com/dougdevitre/digital-literacy-sim) | Digital literacy simulator |
+| [pro-se-toolkit](https://github.com/dougdevitre/pro-se-toolkit) | Self-represented litigant tools |
+| [justice-components](https://github.com/dougdevitre/justice-components) | Reusable component library |
+
+> Built with purpose. Open by design. Justice for all.
